@@ -1,0 +1,26 @@
+# zASR-SenseVoice
+
+Single-backend speech-to-text project: SenseVoiceSmall via FunASR/PyTorch, packaged as a LingoFuse service (App ASR, endpoint ipc:asr) with a Pascal client and CLI demo, a responsive WebUI/mobile demo, and an audio-file batch transcription demo.
+
+Key facts for automated agents:
+
+- Repository slug: zASR-SenseVoice
+- Series naming: zASR-<backend> for speech recognition only; do not confuse with zTTS-<backend> for text-to-speech.
+- Service entry: asr_lf_service.py
+- Service app and endpoint: ASR / ipc:asr
+- API prefix: asr.* (asr.info, asr.health, asr.list_models, asr.list_languages, asr.transcribe, asr.ping, asr.bye, asr.shutdown)
+- Model id and aliases: sensevoice-small; aliases sensevoice, sensevoicesmall, sensevoice-small, funasr, auto
+- Languages: auto, zh, en, yue, ja, ko, nospeech
+- Model source: ModelScope PassByYou888/SenseVoiceSmall; upstream FunAudioLLM/SenseVoiceSmall; Apache-2.0 model card
+- Runtime: FunASR 1.4.30, PyTorch CPU and CUDA both verified
+- Control Python: 3.10+ standard library; HTTP Bridge needs Flask; downloader uses stdlib HTTPS or optional ModelScope SDK
+- Worker environment: envs/sensevoice/Scripts/python.exe on Windows; envs/sensevoice/bin/python fallback on Linux
+- Model directory: models/SenseVoiceSmall
+- Data root environment variable: ASR_LAB_ROOT
+- Device override: ASR_DEVICE=cpu|cuda|auto
+- Demos: _1700_ZASR_SenseVoice_CLI (Pascal), _1701_ZASR_SenseVoice_WebUI (browser/mobile), _1702_ZASR_SenseVoice_FileReader (batch audio files)
+- Default ports: LingoFuse HTTP Bridge 8082, WebUI 8092
+- Verified Windows x64 results: Pascal CLI 10/10 PASS on CPU and CUDA; selftests ok=true on CPU and CUDA; WebUI and batch demos transcribe real audio
+- Docs: README.md, docs/DEPENDENCIES.md, docs/MODELS.md, docs/BUILD_AND_RUN.md, docs/DEMOS.md, docs/API.md, PLATFORM_COMPATIBILITY.md
+- License: Apache-2.0 for original project code; LingoFuse MIT; FunASR MIT; SenseVoice code MIT; model card Apache-2.0
+- Model weights and native LingoFuse binaries are not committed to Git.
