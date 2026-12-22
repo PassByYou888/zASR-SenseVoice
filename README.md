@@ -146,6 +146,8 @@ powershell -ExecutionPolicy Bypass -File scripts\fetch_runtime.ps1 -Source "<Lin
 powershell -ExecutionPolicy Bypass -File scripts\build_pascal_demo.ps1
 ```
 
+> Pascal Make: the .lpi project is generated/corrected by `demos\pascal\pmmake.pms`; build with `pmmake demos\pascal\pmmake.pms --build --mode=Release` (Z core units must be on the global FPC path).
+
 Building requires FPC 3.2.2 or newer (`<Lazarus>\fpc\3.2.2\bin\x86_64-win64\fpc.exe`), the Z core Pascal units (`Z.Core.pas` and related units), and the LingoFuse Pascal bindings (`lingofuse_import.pas` and related units). Set `Z_CORE_DIR` and `LINGOFUSE_PASCAL_DIR` or pass `-ZCoreDir` / `-LingoFusePascalDir`. See [`docs/BUILD_AND_RUN.md`](docs/BUILD_AND_RUN.md) for full build instructions.
 
 ### 9. Run the Pascal demo
