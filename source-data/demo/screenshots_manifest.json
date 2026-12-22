@@ -1,0 +1,51 @@
+{
+  "schema": "zASR-SenseVoice-screenshots-v1",
+  "generated_on": "2026-12-22",
+  "source": "Real local runs of the zASR-SenseVoice service and demos",
+  "screenshots": [
+    {
+      "file": "demos/screenshots/1700_pascal_cli.jpg",
+      "demo": "_1700_ZASR_SenseVoice_CLI",
+      "kind": "cli",
+      "format": "JPEG",
+      "width": 1240,
+      "height": 548,
+      "bytes": 146171,
+      "sha256": "ed775aa93e5f8460ddd5106d23c63b0eab5b4d3b928a6dd2cd703da6459516cb",
+      "description": "Pascal CLI self-test 10/10 PASS terminal output"
+    },
+    {
+      "file": "demos/screenshots/1701_webui_desktop.jpg",
+      "demo": "_1701_ZASR_SenseVoice_WebUI",
+      "kind": "webui_desktop",
+      "format": "JPEG",
+      "width": 1440,
+      "height": 840,
+      "bytes": 163856,
+      "sha256": "42336082aa31478e84da13adc22d4fab39166ca70667f2c16880b83b5bffa520",
+      "description": "Responsive WebUI desktop transcription result for the English sample"
+    },
+    {
+      "file": "demos/screenshots/1701_webui_mobile.jpg",
+      "demo": "_1701_ZASR_SenseVoice_WebUI",
+      "kind": "webui_mobile",
+      "format": "JPEG",
+      "width": 520,
+      "height": 1410,
+      "bytes": 139172,
+      "sha256": "ccb8cd958a13c2fd5aa1dedc6523444c065f6a196934d168f0e1578734d6fb5b",
+      "description": "Responsive WebUI mobile layout transcription result for the English sample"
+    },
+    {
+      "file": "demos/screenshots/1702_file_batch.jpg",
+      "demo": "_1702_ZASR_SenseVoice_FileReader",
+      "kind": "file_batch",
+      "format": "JPEG",
+      "width": 1180,
+      "height": 466,
+      "bytes": 109675,
+      "sha256": "75cdd8bdf4c023215b745028b33944c77bf2a20f6bf3b709f624fe135b657536",
+      "description": "File batch transcription run with 3/3 English audio files completed"
+    }
+  ]
+}
