@@ -1,0 +1,46 @@
+{
+  "app": "ASR",
+  "endpoint": "ipc:asr",
+  "out_dir": "${ASR_LAB_ROOT}/out",
+  "log_dir": "logs",
+  "default_model": "sensevoice-small",
+  "max_audio_bytes": 268435456,
+  "worker_start_timeout_s": 240,
+  "worker_call_timeout_s": 300,
+  "models": {
+    "sensevoice-small": {
+      "title": "SenseVoiceSmall multilingual speech recognition (FunAudioLLM, PyTorch/FunASR) - zASR-SenseVoice standalone edition",
+      "upstream": "https://github.com/FunAudioLLM/SenseVoice",
+      "runtime": "FunASR",
+      "license": "Apache-2.0",
+      "adapter": "sensevoice",
+      "aliases": [
+        "sensevoice",
+        "sensevoicesmall",
+        "sensevoice-small",
+        "funasr"
+      ],
+      "enabled": true,
+      "python": "${ASR_LAB_ROOT}/envs/sensevoice/Scripts/python.exe",
+      "model_dir": "${ASR_LAB_ROOT}/models/SenseVoiceSmall",
+      "required_files": [
+        "model.pt",
+        "config.yaml",
+        "am.mvn",
+        "tokens.json",
+        "chn_jpn_yue_eng_ko_spectok.bpe.model"
+      ],
+      "device": "auto",
+      "languages": [
+        "auto",
+        "zh",
+        "en",
+        "yue",
+        "ja",
+        "ko",
+        "nospeech"
+      ],
+      "notes": "Offline weights from ModelScope PassByYou888/SenseVoiceSmall. Supports language auto-detection, inverse text normalization, emotion and audio-event tags. CPU is the default; CUDA is selected automatically when PyTorch sees a GPU, or force it with ASR_DEVICE=cuda. Best for clips up to about 30 seconds."
+    }
+  }
+}

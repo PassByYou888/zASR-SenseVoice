@@ -1,0 +1,16 @@
+# zASR-SenseVoice model worker environment (the envs/sensevoice interpreter).
+# Verified with Python 3.12, FunASR 1.4.30 and PyTorch 2.16.0 (CPU wheel).
+# For a GPU machine install the CUDA build of PyTorch for your driver first:
+#   https://pytorch.org/get-started/locally/
+funasr>=1.2.0
+torch>=2.2.0
+torchaudio>=2.2.0
+soundfile>=0.12.1
+# Tiny helper packages FunASR uses for tokenizers and audio decoding.
+huggingface_hub>=0.23.0
+modelscope>=1.20.0
+# Download helper only; already included in most Python installs.
+requests>=2.31.0
+
+# Optional: ModelScope is only needed by scripts/download_models.py when the
+# --source modelscope path is chosen. The downloader falls back to HTTPS.
