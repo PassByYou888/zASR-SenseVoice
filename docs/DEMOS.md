@@ -22,7 +22,7 @@ How to run:
 
 ```powershell
 $env:ASR_LAB_ROOT = '<data-root>'
-$env:ASR_SERVICE_PYTHON = '<control-python>\python.exe'
+$env:ASR_SERVICE_PYTHON = '<control-python>\python.exe'   # optional override
 .\demos\pascal\Binary\_1700_ZASR_SenseVoice_CLI.exe --auto
 ```
 
@@ -68,7 +68,7 @@ Start/stop on Windows:
 
 ```powershell
 $env:ASR_LAB_ROOT = '<data-root>'
-$env:ASR_SERVICE_PYTHON = '<control-python>\python.exe'
+$env:ASR_SERVICE_PYTHON = '<control-python>\python.exe'   # optional override
 powershell -ExecutionPolicy Bypass -File demos\web\_1701_ZASR_SenseVoice_WebUI\start_web_demo.ps1
 powershell -ExecutionPolicy Bypass -File demos\web\_1701_ZASR_SenseVoice_WebUI\start_web_demo.ps1 -Stop
 ```

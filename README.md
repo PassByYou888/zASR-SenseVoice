@@ -152,12 +152,14 @@ Building requires FPC 3.2.2 or newer (`<Lazarus>\fpc\3.2.2\bin\x86_64-win64\fpc.
 
 ```powershell
 $env:ASR_LAB_ROOT = '<data-root>'
-$env:ASR_SERVICE_PYTHON = '<Python>\python.exe'   # optional: control-process Python
+$env:ASR_SERVICE_PYTHON = '<Python>\python.exe'   # optional: overrides automatic control-Python discovery
 .\demos\pascal\Binary\_1700_ZASR_SenseVoice_CLI.exe --auto
 .\demos\pascal\Binary\_1700_ZASR_SenseVoice_CLI.exe --transcribe --audio=samples\en.mp3 --language=en
 ```
 
 `--auto` starts the model service, runs 10 checks, and stops the service. Results are written to `demos\pascal\Binary\_1700_ZASR_SenseVoice_CLI_result.json` and `_run.log`. Expected result: `RESULT: 10/10 PASS` (exit code 0). Other options are `--model=`, `--language=`, `--no-itn`, `--endpoint=`, and `--keep-service`. For a CUDA run set `$env:ASR_DEVICE = 'cuda'` before starting the demo.
+
+When `ASR_SERVICE_PYTHON` is omitted, `TASRServiceManager` probes project virtual environments and every `python.exe` on `PATH`, then selects the first interpreter that can `import lingofuse`. A model worker virtual environment can stay isolated without `lingofuse`.
 
 ## Quick start (Linux / macOS)
 

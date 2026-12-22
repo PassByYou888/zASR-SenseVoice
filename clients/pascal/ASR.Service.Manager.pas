@@ -182,47 +182,122 @@ begin
   Result := '';
 end;
 
+function PythonHasLingoFuse(const PyExe: string): Boolean;
+var
+  R: TShellRunner;
+begin
+  Result := False;
+  if not FileExistsSimple(PyExe) then
+    Exit;
+  R := nil;
+  try
+    R := TShellRunner.Create('"' + PyExe + '" -c "import lingofuse"', ExtractFileDir(PyExe));
+    R.HideWindow := True;
+    R.AutoShowStdOut := False;
+    R.AutoShowStdErr := False;
+    if R.Start then
+      begin
+        R.WaitForExit(20000);
+        Result := (not R.Running) and (R.ExitCode = 0);
+      end;
+  except
+    Result := False;
+  end;
+  if R <> nil then
+    DisposeObject(R);
+end;
+
+procedure AddPythonCandidate(const Cands: TStringList; const P: string);
+begin
+  if (Cands <> nil) and (P <> '') then
+    Cands.Add(P);
+end;
+
 function FindPython(const RootDir: string; out Note: string): string;
 var
-  cand: string;
-  tried: string;
-  d: string;
-  candidates: array of string;
-  i: Integer;
+  cand, tried, d, pathEnv, dir: string;
+  cands: TStringList;
+  i, p: Integer;
+  firstExisting: string;
 begin
   tried := '';
-  d := EnvVarValue('ASR_SERVICE_PYTHON');
-  if d <> '' then
-    begin
-      tried := tried + d + '; ';
-      if FileExistsSimple(d) then
-        begin
-          Note := 'python from ASR_SERVICE_PYTHON: ' + d;
-          Exit(d);
-        end;
-    end;
-  SetLength(candidates, 7);
-  candidates[0] := PathJoin(RootDir, 'venv\Scripts\python.exe');
-  candidates[1] := PathJoin(RootDir, '.venv\Scripts\python.exe');
-  candidates[2] := PathJoin(RootDir, 'envs\python\Scripts\python.exe');
-  candidates[3] := PathJoin(RootDir, 'envs\sensevoice\Scripts\python.exe');
-  candidates[4] := PathJoin(EnvVarValue('ASR_LAB_ROOT'), 'envs\sensevoice\Scripts\python.exe');
-  candidates[5] := PathJoin(EnvVarValue('ASR_LAB_ROOT'), 'venv\Scripts\python.exe');
-  candidates[6] := '';
-  for i := 0 to High(candidates) do
-    begin
-      cand := candidates[i];
-      if (cand = '') then
-        Continue;
-      tried := tried + cand + '; ';
-      if FileExistsSimple(cand) then
-        begin
-          Note := 'python found: ' + cand;
-          Exit(cand);
-        end;
-    end;
-  Note := 'python.exe not found; tried: ' + tried;
-  Result := '';
+  firstExisting := '';
+  cands := TStringList.Create;
+  try
+    cands.CaseSensitive := False;
+    cands.Duplicates := dupIgnore;
+
+    d := EnvVarValue('ASR_SERVICE_PYTHON');
+    if d <> '' then
+      begin
+        tried := tried + d + '; ';
+        AddPythonCandidate(cands, d);
+      end;
+
+    AddPythonCandidate(cands, PathJoin(RootDir, 'venv\Scripts\python.exe'));
+    AddPythonCandidate(cands, PathJoin(RootDir, '.venv\Scripts\python.exe'));
+    AddPythonCandidate(cands, PathJoin(RootDir, 'envs\python\Scripts\python.exe'));
+    AddPythonCandidate(cands, PathJoin(RootDir, 'envs\sensevoice\Scripts\python.exe'));
+    AddPythonCandidate(cands, PathJoin(EnvVarValue('ASR_LAB_ROOT'), 'envs\sensevoice\Scripts\python.exe'));
+    AddPythonCandidate(cands, PathJoin(EnvVarValue('ASR_LAB_ROOT'), 'venv\Scripts\python.exe'));
+
+    { Every python.exe on PATH is also a candidate: a user's system Python
+      usually has lingofuse installed, while a model worker venv may not. }
+    pathEnv := EnvVarValue('PATH');
+    while pathEnv <> '' do
+      begin
+        p := Pos(';', pathEnv);
+        if p > 0 then
+          begin
+            dir := Copy(pathEnv, 1, p - 1);
+            Delete(pathEnv, 1, p);
+          end
+        else
+          begin
+            dir := pathEnv;
+            pathEnv := '';
+          end;
+        dir := StringReplace(Trim(dir), '"', '', [rfReplaceAll]);
+        if dir <> '' then
+          begin
+            AddPythonCandidate(cands, PathJoin(dir, 'python.exe'));
+            AddPythonCandidate(cands, PathJoin(dir, 'python3.exe'));
+          end;
+      end;
+
+    { First pass: prefer a Python that can actually import lingofuse. }
+    for i := 0 to cands.Count - 1 do
+      begin
+        cand := cands[i];
+        if not FileExistsSimple(cand) then
+          Continue;
+        if firstExisting = '' then
+          firstExisting := cand;
+        if PythonHasLingoFuse(cand) then
+          begin
+            if SameText(cand, EnvVarValue('ASR_SERVICE_PYTHON')) then
+              Note := 'python from ASR_SERVICE_PYTHON (lingofuse ok): ' + cand
+            else
+              Note := 'python with lingofuse: ' + cand;
+            Exit(cand);
+          end
+        else
+          tried := tried + cand + ' (no lingofuse); ';
+      end;
+
+    { No probed interpreter imported lingofuse; keep the first existing one so
+      the service log can report the real import error instead of "not found". }
+    if firstExisting <> '' then
+      begin
+        Note := 'python found (lingofuse import NOT verified): ' + firstExisting;
+        Exit(firstExisting);
+      end;
+
+    Note := 'python.exe not found; tried: ' + tried;
+    Result := '';
+  finally
+    cands.Free;
+  end;
 end;
 
 function ASRDefaultServiceConfig(const BaseDir, Endpoint, LogFile: string): TASRServiceConfig;

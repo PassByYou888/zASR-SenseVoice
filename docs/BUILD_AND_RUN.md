@@ -128,10 +128,12 @@ With the service not already running, let the demo start its own service:
 
 ```powershell
 $env:ASR_LAB_ROOT = '<data-root>'
-$env:ASR_SERVICE_PYTHON = '<control-python>\python.exe'
+$env:ASR_SERVICE_PYTHON = '<control-python>\python.exe'   # optional override
 $env:ASR_DEVICE = 'cpu'
 .\demos\pascal\Binary\_1700_ZASR_SenseVoice_CLI.exe --auto
 ```
+
+`ASR_SERVICE_PYTHON` is optional. Without it, `TASRServiceManager` checks project virtual environments and every `python.exe` on `PATH`, and picks the first interpreter that can `import lingofuse`; only the worker virtual environment needs PyTorch and FunASR.
 
 `--auto` starts a private service process, runs ten checks, stops the service, and writes `demos\pascal\Binary\_1700_ZASR_SenseVoice_CLI_result.json` and `_1700_ZASR_SenseVoice_CLI_run.log`. Exit code is 0 only when all checks pass.
 
