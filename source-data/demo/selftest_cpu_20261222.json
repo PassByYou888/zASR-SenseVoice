@@ -1,0 +1,31 @@
+{
+  "ok": true,
+  "data": {
+    "text": "The tribal chieftain called for the boy and presented him with 50 pieces of gold.",
+    "raw_text": "<|en|><|NEUTRAL|><|Speech|><|withitn|>The tribal chieftain called for the boy and presented him with 50 pieces of gold.",
+    "language": "en",
+    "requested_language": "auto",
+    "emotion": "neutral",
+    "event": "speech",
+    "itn": true,
+    "tags": [
+      "en",
+      "NEUTRAL",
+      "Speech",
+      "withitn"
+    ],
+    "duration_s": 7.18,
+    "sample_rate": 48000,
+    "channels": 1,
+    "elapsed_s": 0.69,
+    "rtf": 0.0962,
+    "device": "cpu",
+    "audio_path": "samples/en.mp3",
+    "audio_bytes": 57441,
+    "model": "sensevoice-small",
+    "model_id": "sensevoice-small",
+    "audio_format": "mp3",
+    "requested_itn": true,
+    "wall_ms": 21485.0
+  }
+}

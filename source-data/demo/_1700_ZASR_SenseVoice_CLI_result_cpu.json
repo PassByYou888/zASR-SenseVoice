@@ -1,0 +1,81 @@
+{
+  "demo": "_1700_ZASR_SenseVoice_CLI",
+  "time": "2026-12-22 22:11:33",
+  "endpoint": "ipc:asr",
+  "passed": 10,
+  "total": 10,
+  "ok": true,
+  "checks": [
+    {
+      "name": "service_ready",
+      "ok": true,
+      "detail": "ASR service ready: zASR-SenseVoice 1.0.0  app=ASR  default=sensevoice-small  models=1  ready=0  transcribe=0  fail=0"
+    },
+    {
+      "name": "client_connect",
+      "ok": true,
+      "detail": "endpoint=ipc:asr"
+    },
+    {
+      "name": "info",
+      "ok": true,
+      "detail": "zASR-SenseVoice 1.0.0  app=ASR  default=sensevoice-small  models=1  ready=0  transcribe=0  fail=0"
+    },
+    {
+      "name": "list_models",
+      "ok": true,
+      "detail": "count=1 default=sensevoice-small sensevoice-small=stopped"
+    },
+    {
+      "name": "list_languages",
+      "ok": true,
+      "detail": "count=7 default=auto"
+    },
+    {
+      "name": "transcribe_sensevoice",
+      "ok": true,
+      "detail": "[sensevoice-small lang=en device=cpu] \"The tribal chieftain called for the boy and presented him with 50 pieces of gold.\"  audio=7.18s  elapsed=0.58s rtf=0.081  emotion=neutral event=speech"
+    },
+    {
+      "name": "error_unknown_model",
+      "ok": true,
+      "detail": "code=UNKNOWN_MODEL msg=unknown model 'no_such_model' (known: sensevoice-small)"
+    },
+    {
+      "name": "error_missing_audio",
+      "ok": true,
+      "detail": "code=AUDIO_NOT_FOUND msg=audio file does not exist: definitely_missing_audio.wav"
+    },
+    {
+      "name": "model_ready",
+      "ok": true,
+      "detail": "sensevoice-small=ready ready_total=1"
+    },
+    {
+      "name": "service_stopped",
+      "ok": true,
+      "detail": "service stopped"
+    }
+  ],
+  "transcriptions": [
+    {
+      "ok": true,
+      "model": "sensevoice-small",
+      "text": "The tribal chieftain called for the boy and presented him with 50 pieces of gold.",
+      "language": "en",
+      "requested_language": "auto",
+      "emotion": "neutral",
+      "event": "speech",
+      "device": "cpu",
+      "audio_path": "samples/en.mp3",
+      "audio_format": "mp3",
+      "sample_rate": 48000,
+      "duration_s": 7.18,
+      "elapsed_s": 0.581,
+      "rtf": 0.081,
+      "wall_ms": 19031.3,
+      "error_code": "",
+      "error_message": ""
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+demo exe dir: demos/pascal/Binary
+service config: python=<worker-venv>/Scripts/python.exe script=asr_lf_service.py
+service search: script found: asr_lf_service.py | python from lab configuration
+audio input: samples/en.mp3
+[PASS] service_ready - ASR service ready: zASR-SenseVoice 1.0.0  app=ASR  default=sensevoice-small  models=1  ready=0  transcribe=0  fail=0
+[PASS] client_connect - endpoint=ipc:asr
+[PASS] info - zASR-SenseVoice 1.0.0  app=ASR  default=sensevoice-small  models=1  ready=0  transcribe=0  fail=0
+[PASS] list_models - count=1 default=sensevoice-small sensevoice-small=stopped
+[PASS] list_languages - count=7 default=auto
+[PASS] transcribe_sensevoice - [sensevoice-small lang=en device=cpu] "The tribal chieftain called for the boy and presented him with 50 pieces of gold."  audio=7.18s  elapsed=0.58s rtf=0.081  emotion=neutral event=speech
+[PASS] error_unknown_model - code=UNKNOWN_MODEL msg=unknown model 'no_such_model' (known: sensevoice-small)
+[PASS] error_missing_audio - code=AUDIO_NOT_FOUND msg=audio file does not exist: definitely_missing_audio.wav
+[PASS] model_ready - sensevoice-small=ready ready_total=1
+[PASS] service_stopped - service stopped
