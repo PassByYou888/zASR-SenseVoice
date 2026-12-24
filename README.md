@@ -1,5 +1,8 @@
 # zASR-SenseVoice
 
+> **Z 系开源项目导航**：本项目属于 Z 系开源生态。项目入口 [zpascal.net/capability/asr-sensevoice.html](https://zpascal.net/capability/asr-sensevoice.html) · 能力与下载总览 [zpascal.net](https://zpascal.net/) · 桌面工作台 [Z-Studio](https://zpascal.net/zstudio.html) · 开源主页 [GitHub @PassByYou888](https://github.com/PassByYou888) · 问题反馈 [Issues](https://github.com/PassByYou888/zASR-SenseVoice/issues)
+
+
 **Standalone single-backend speech-to-text (ASR) project: SenseVoiceSmall (FunAudioLLM, PyTorch/FunASR, Apache-2.0) + LingoFuse service + Pascal client and CLI demo + responsive WebUI / mobile web demo + audio-file batch transcription demo.**
 
 The zASR series splits every speech-recognition backend into its own downloadable, runnable, independently published open-source repository. This is project 1 of the series: `zASR-SenseVoice`. It contains only the SenseVoiceSmall backend, loads model weights offline from a local directory, and can download those weights from the dedicated ModelScope repository `PassByYou888/SenseVoiceSmall`. It does not depend on a multi-engine bundle. The naming convention is strict: `zTTS-<backend>` is used only for text-to-speech projects and `zASR-<backend>` is used only for speech-to-text projects.
@@ -272,3 +275,15 @@ flowchart LR
 ### 1702 · Audio-file batch transcription demo
 
 ![File batch demo](demos/screenshots/1702_file_batch.jpg)
+
+## 授权与法律风险自评清单
+
+> 本清单为工程自评，不构成法律意见，也不构成权利无瑕疵担保；使用或分发前请阅读根 `LICENSE`、`THIRD_PARTY_NOTICES.md` 与 `LICENSES/`。
+
+- **根许可**：Apache-2.0（见根目录 `LICENSE`）；第三方组件保留其原许可。
+- **源码再分发**：保留根 `LICENSE`、版权声明、源文件头归属与第三方许可提示；修改第三方文件须保留原声明并注明修改。
+- **二进制与模型分发**：随包附带本仓库的许可与第三方声明；若 Release 附件包含第三方库/模型，按上游要求附带其许可全文与归属。
+- **商业/闭源分发**：核对根许可与全部第三方许可的署名、源代码提供、专利及再分发义务。
+- **专利与标准**：如涉及编解码、算法、模型或行业标准，仓库许可不授予专利许可，商业分发前自行做 FTO/专利评估。
+- **无担保**：软件按“现状”提供，不附带适销性、特定用途适用性或不侵权担保，使用风险自担。
+- **结论**：如不能接受上述任一残余风险，请先替换相关组件、取得授权或停止使用/分发。
