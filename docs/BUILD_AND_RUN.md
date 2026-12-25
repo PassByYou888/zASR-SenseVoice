@@ -1,5 +1,8 @@
 # Build and Run
 
+> **Z core units are bundled**: the complete Z core Pascal source copy ships in `demos\pascal\zcore`; `-ZCoreDir` / `Z_CORE_DIR` defaults to that folder, so no external Z core path is required.
+
+
 This guide starts from a clean checkout, prepares the model and Python environments, runs the service and demos, and compiles the Pascal CLI with FPC.
 
 ## Prerequisites
